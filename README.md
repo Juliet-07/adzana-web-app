@@ -1,6 +1,6 @@
 # Adzana Healthcare website
 
-React 18 + Vite + Tailwind CSS 3. A ported version of the approved HTML sample (v4); it renders pixel-for-pixel the same.
+React 18 + Vite + Tailwind CSS 3.
 
 ## Run it
 
@@ -17,10 +17,6 @@ Node 18 or newer.
 
 The site uses clean URLs (`/about`, `/research`), so the host must serve `index.html` for every path.
 Both common cases are already configured:
-
-- **Netlify / Cloudflare Pages:** `public/_redirects`
-- **Vercel:** `vercel.json`
-- Other hosts (Nginx, S3 + CloudFront, Apache): add a rewrite of all paths to `/index.html`.
 
 Build command `npm run build`, output directory `dist`.
 
