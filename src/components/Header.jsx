@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import Icon from './Icon'
 import Logo from './Logo'
-import { SERVICE_PATHS } from '../config/site'
+import { SERVICE_PATHS, mailtoHref } from '../config/site'
 
 const services = [
   {
@@ -127,14 +127,14 @@ export default function Header() {
               </NavLink>
             </li>
           </ul>
-          <Link className="btn btn-white btn-sm m-cta" to="/contact">
+          <a className="btn btn-white btn-sm m-cta" href={mailtoHref()} onClick={() => setMenuOpen(false)}>
             Get in touch
-          </Link>
+          </a>
         </nav>
 
-        <Link className="btn btn-white btn-sm" to="/contact">
+        <a className="btn btn-white btn-sm" href={mailtoHref()}>
           Get in touch
-        </Link>
+        </a>
         <button
           className="menu-btn"
           aria-expanded={menuOpen}

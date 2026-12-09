@@ -75,7 +75,7 @@ export default function About() {
           <div className="sec-top">
             <div className="w-full flex flex-col items-center justify-center">
               <h2 id="val-h">What we stand for.</h2>
-              <p className="lead text-center">Four values shape how we work with health professionals, institutions and partners.</p>
+              <p className="lead text-center">Three values shape how we work with health professionals, institutions and partners.</p>
             </div>
           </div>
           <div className="val-grid">

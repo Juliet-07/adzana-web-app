@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import Icon from './Icon'
-import { site } from '../config/site'
+import { site, mailtoHref } from '../config/site'
 
 const interests = ['Digital solutions', 'Professional training', 'Research', 'A partnership', 'Something else']
 
@@ -13,8 +13,8 @@ const rules = {
 const empty = { name: '', email: '', org: '', message: '' }
 
 /**
- * Enquiry form. There is no backend yet: on submit it opens the visitor's email app
- * with the message ready to send. Swap `handleSend` for an API call when one exists.
+ * Enquiry form. There is no backend, so the message is posted from the browser to FormSubmit (see `site.formEndpoint`),
+ * which emails it to Adzana. If that service can't be reached, the visitor is offered a ready-made email instead.
  */
 export default function ContactForm() {
   const location = useLocation()
@@ -23,6 +23,9 @@ export default function ContactForm() {
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('')
   const [sent, setSent] = useState(null) // first name once sent
+  const [sending, setSending] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const honeypot = useRef(null)
   const refs = { name: useRef(null), email: useRef(null), message: useRef(null) }
 
   // The "Choose a starting point" links pass their topic in router state
@@ -42,9 +45,11 @@ export default function ContactForm() {
     if (errors[key]) check(key, v)
   }
 
-  const handleSend = (e) => {
+  const handleSend = async (e) => {
     e.preventDefault()
+    if (sending) return
     setStatus('')
+    setFailed(false)
     let firstBad = null
     for (const key of Object.keys(rules)) {
       if (!check(key) && !firstBad) firstBad = key
@@ -54,13 +59,46 @@ export default function ContactForm() {
       refs[firstBad].current?.focus()
       return
     }
+    // Hidden field that only bots fill in: pretend it worked and send nothing
+    if (honeypot.current?.value) {
+      setSent(values.name.trim().split(' ')[0])
+      return
+    }
+
+    setSending(true)
+    try {
+      const res = await fetch(site.formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `Website enquiry: ${interest} (${values.name.trim()})`,
+          _template: 'table',
+          _captcha: 'false',
+          name: values.name.trim(),
+          email: values.email.trim(),
+          organisation: values.org.trim() || 'Not given',
+          interested_in: interest,
+          message: values.message.trim(),
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || String(data.success) === 'false') throw new Error(data.message || 'Request failed')
+      setSent(values.name.trim().split(' ')[0])
+    } catch {
+      setFailed(true)
+      setStatus("We couldn't send your message just now. Please try again, or")
+    } finally {
+      setSending(false)
+    }
+  }
+
+  // Fallback if the form service is unavailable: the visitor's own email app, pre-filled
+  const fallbackHref = () => {
     const body =
       `Name: ${values.name.trim()}\nEmail: ${values.email.trim()}` +
       (values.org.trim() ? `\nOrganisation: ${values.org.trim()}` : '') +
       `\nInterested in: ${interest}\n\n${values.message.trim()}`
-    const href = `mailto:${site.email}?subject=${encodeURIComponent('Enquiry: ' + interest)}&body=${encodeURIComponent(body)}`
-    setSent(values.name.trim().split(' ')[0])
-    window.location.href = href
+    return `${mailtoHref('Enquiry: ' + interest)}&body=${encodeURIComponent(body)}`
   }
 
   const reset = () => {
@@ -68,6 +106,7 @@ export default function ContactForm() {
     setErrors({})
     setStatus('')
     setSent(null)
+    setFailed(false)
   }
 
   const field = (key, id) => ({
@@ -86,6 +125,7 @@ export default function ContactForm() {
       <form id="form" noValidate hidden={sent !== null} onSubmit={handleSend}>
         <h2>Send us a message</h2>
         <p className="muted">We'll use your details only to reply to this enquiry.</p>
+        <input ref={honeypot} type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp" />
         <div className="fgrid">
           <fieldset className="field full">
             <legend>What can we help with?</legend>
@@ -127,11 +167,11 @@ export default function ContactForm() {
           </div>
         </div>
         <div className="form-foot">
-          <button className="btn btn-grad" type="submit">
-            Send message
+          <button className="btn btn-grad" type="submit" disabled={sending} aria-busy={sending}>
+            {sending ? 'Sending…' : 'Send message'}
           </button>
           <p className={`status${status ? ' bad' : ''}`} id="status" role="status">
-            {status}
+            {status} {failed && <a href={fallbackHref()}>email us directly</a>}
           </p>
         </div>
       </form>
@@ -144,7 +184,7 @@ export default function ContactForm() {
           Thank you, <span>{sent || 'friend'}</span>.
         </h3>
         <p>
-          Your email app should now open with your message ready to send. If it doesn't, write to us directly at{' '}
+          Your message is on its way to our team and we'll reply to the email address you gave. If you need us sooner, write to us at{' '}
           <a href={`mailto:${site.email}`}>{site.email}</a>.
         </p>
         <button className="btn btn-outline" type="button" onClick={reset}>
