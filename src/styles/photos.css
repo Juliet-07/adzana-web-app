@@ -1,0 +1,32 @@
+@layer components {
+/* ==========================================================================
+   Photography layers (hero, band, closing section)
+   ========================================================================== */
+.hero h1 .ln{display:block}
+.hero-home .hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.hero-home h1{font-size:clamp(2.3rem,4.5vw,4rem);max-width:none}
+@media (max-width:980px){.hero-home .hero-grid{grid-template-columns:1fr}}
+.hero-photo{position:absolute;inset:0;z-index:-4;overflow:hidden;pointer-events:none}
+.hero-photo::before{content:"";position:absolute;inset:-3%;background:url("../assets/images/hero.jpg") center 46%/cover no-repeat;animation:photoDrift 46s ease-in-out infinite alternate}
+.hero-photo::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(98deg,rgba(9,16,46,.86) 0%,rgba(14,26,66,.64) 48%,rgba(30,22,92,.5) 100%),
+  radial-gradient(70% 90% at 85% 10%,rgba(91,63,214,.28),transparent 70%)}
+.hero-sm .hero-photo::before,.hero-digital .hero-photo::before,.hero-training .hero-photo::before,.hero-research .hero-photo::before,.hero-contact .hero-photo::before{background-position:center 58%;opacity:.8}
+.hero-sm .hero-photo::after,.hero-digital .hero-photo::after,.hero-training .hero-photo::after,.hero-research .hero-photo::after,.hero-contact .hero-photo::after{background:linear-gradient(98deg,rgba(9,16,46,.92),rgba(14,26,66,.8) 55%,rgba(24,20,86,.7))}
+@keyframes photoDrift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.06) translate3d(-1.2%,.8%,0)}}
+.photo-band{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-xl);color:#fff;min-height:clamp(300px,34vw,420px);display:grid;align-items:center;padding:clamp(32px,5vw,72px);background:#0E1A42}
+.photo-band::before{content:"";position:absolute;inset:0;z-index:-2;background:url("../assets/images/hero.jpg") var(--pos,70% 55%)/cover no-repeat}
+.photo-band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(9,16,46,.93) 8%,rgba(30,22,92,.72) 55%,rgba(91,31,110,.5))}
+.photo-band p{font-size:clamp(1.6rem,3.5vw,2.9rem);line-height:1.18;letter-spacing:-.04em;font-weight:600;max-width:15em}
+.photo-band p span{display:block}
+.photo-band p span + span{color:rgba(255,255,255,.72)}
+.photo-band p span + span + span{color:rgba(255,255,255,.5)}
+.photo-band .mark-ghost{position:absolute;z-index:-1;right:-2%;top:50%;height:130%;aspect-ratio:459.59/480.27;transform:translateY(-48%)}
+.photo-panel{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-xl);aspect-ratio:21/8;margin-top:clamp(40px,5vw,64px);background:#0E1A42}
+.photo-panel::before{content:"";position:absolute;inset:0;z-index:-2;background:url("../assets/images/hero.jpg") 50% 62%/cover no-repeat}
+.photo-panel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(14,26,66,.55),rgba(91,63,214,.38) 60%,rgba(15,138,138,.35))}
+.cta-photo{position:absolute;inset:0;z-index:-2;background:url("../assets/images/bokeh.jpg") center/cover no-repeat;opacity:.55;mix-blend-mode:screen;pointer-events:none}
+@media (max-width:760px){.photo-panel{aspect-ratio:16/10}.photo-band{--pos:62% 50%}}
+@media (prefers-reduced-motion:reduce){.hero-photo::before{animation:none}}
+
+}

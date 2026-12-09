@@ -1,0 +1,53 @@
+@layer components {
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width:1100px){
+  .hero-grid{grid-template-columns:1fr}
+  .stage-wrap,.mock-wrap{justify-self:center;max-width:520px}
+  .mock-wrap{margin-top:8px}
+  .aud-grid,.val-grid,.sec-grid,.fmt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pillars{grid-template-columns:1fr}
+  .pillar{min-height:380px}
+  .loop-grid,.split,.contact-grid,.two{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+  .steps::before{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-grid > :first-child{grid-column:1/-1}
+}
+@media (max-width:960px){
+  .menu-btn{display:grid}
+  .hdr .btn{display:none}
+  .primary{position:fixed;inset:76px 0 0 0;margin:0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:20px clamp(20px,4vw,40px) 40px;background:#0E1A42;overflow:auto;display:none}
+  .primary.open{display:flex}
+  .primary > ul{flex-direction:column;align-items:stretch;gap:2px}
+  .nav-link,.svc-btn{width:100%;justify-content:space-between;padding:18px 8px;border-radius:0;font-size:1.35rem;font-weight:600;letter-spacing:-.03em;border-bottom:1px solid rgba(255,255,255,.1);background:none!important}
+  .menu{position:static;transform:none!important;width:100%;opacity:1;visibility:visible;display:none;box-shadow:none;border:0;background:transparent;padding:6px 0 12px}
+  .has-menu.open .menu{display:block}
+  .menu::before{display:none}
+  .primary .m-cta{display:inline-flex;margin-top:26px}
+}
+@media (min-width:961px){.m-cta{display:none!important}}
+@media (max-width:760px){
+  .bento{grid-template-columns:1fr}
+  .c1,.c2,.c3,.c4{grid-column:auto;grid-row:auto}
+  .mv,.team,.feat-grid,.prog-grid,.fgrid{grid-template-columns:1fr}
+  .prog-grid .card{grid-template-columns:1fr}
+  .prog-grid .card .tile{grid-row:auto;margin-bottom:18px}
+  .aud-grid,.val-grid,.sec-grid,.fmt-grid,.steps{grid-template-columns:1fr}
+  .actions .btn{flex:1 1 100%}
+  .fc-a{left:-6px}.fc-b{right:-6px}
+  .kpis{grid-template-columns:repeat(3,1fr);gap:6px}
+  .kpi b{font-size:1.1rem}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .app-body{grid-template-columns:1fr}
+  .app-side{display:none}
+  .float-chip{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .draw{stroke-dasharray:none}
+}
+}

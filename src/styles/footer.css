@@ -1,0 +1,18 @@
+@layer components {
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.foot{position:relative;background:var(--ink-950);color:rgba(255,255,255,.7)}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--spectrum);opacity:.7}
+.foot-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr) minmax(0,3fr);gap:40px;padding-block:72px 48px}
+.foot .logo{height:34px}
+.foot-tag{margin-top:22px;max-width:23em;color:rgba(255,255,255,.64);font-size:.95rem}
+.foot h3{font-size:.92rem;color:#fff;margin-bottom:16px;letter-spacing:-.01em}
+.foot li + li{margin-top:10px}
+.foot a{text-decoration:none;font-size:.93rem}
+.foot a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;padding-block:24px 36px;border-top:1px solid rgba(255,255,255,.1);font-size:.84rem;color:rgba(255,255,255,.55)}
+.foot-base p{max-width:42em}
+.foot-base nav{display:flex;gap:22px}
+
+}

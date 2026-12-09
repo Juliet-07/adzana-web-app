@@ -1,0 +1,18 @@
+@layer components {
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes beat{0%,100%{box-shadow:0 0 0 4px rgba(245,71,91,.26)}50%{box-shadow:0 0 0 8px rgba(245,71,91,.1)}}
+@keyframes mesh{
+  from{background-position:0% 0%,100% 0%,100% 100%,0% 100%,0 0}
+  to{background-position:100% 100%,0% 100%,0% 0%,100% 0%,0 0}}
+@keyframes drift1{to{transform:translate(14vw,10vw) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-12vw,12vw) scale(.9)}}
+@keyframes drift3{to{transform:translate(-10vw,-8vw) scale(1.2)}}
+@keyframes drawln{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.draw{stroke-dasharray:1;animation:drawln 2.2s .6s var(--ease) both}
+
+}
