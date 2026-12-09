@@ -39,6 +39,9 @@ tailwind.config.js         design tokens (colours, font, radii, gradients)
 
 - Brand colours are defined once in `tailwind.config.js`. A small plugin also emits them as CSS variables
   (`--blue-500`, `--ink-900` ...), so utilities such as `bg-blue-500` or `text-ink-900` and the CSS in `src/styles` always agree.
+- The hero's moving background is `src/components/HeroBackdrop.jsx`: a small canvas of drifting nodes, connections and data packets, with
+  no extra dependency. It pauses when off-screen or when the tab is hidden, and shows a still frame for visitors who prefer reduced motion.
+  Tune colours, density and speed at the top of that file.
 - The signature visuals (A-mark light fill, aurora, glass cards, slanted hero edges, the loop diagram) are hand-written CSS in
   `src/styles/*.css`, registered in Tailwind's `components` layer so utility classes can still override them. New UI can use
   Tailwind utilities directly.
@@ -48,14 +51,14 @@ tailwind.config.js         design tokens (colours, font, radii, gradients)
 
 ## Content still to be confirmed (all clearly marked on screen)
 
-| Item | File |
-| --- | --- |
-| Real projects (titles, summaries, partners, results) | `src/data/projects.js` |
-| Partner names and logos | `src/components/LogoSlots.jsx`, `src/pages/Partners.jsx`, `src/pages/Home.jsx` |
-| Leadership names, roles, photos | `src/pages/About.jsx` |
-| Real photography to replace the generated stand-ins | `src/assets/images/` (keep the file names, or edit `src/styles/photos.css`) |
-| Privacy policy and Terms text | `src/pages/Privacy.jsx`, `src/pages/Terms.jsx` |
-| Service and research copy is a draft for the owner to review | `src/pages/*.jsx` |
+| Item                                                         | File                                                                           |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| Real projects (titles, summaries, partners, results)         | `src/data/projects.js`                                                         |
+| Partner names and logos                                      | `src/components/LogoSlots.jsx`, `src/pages/Partners.jsx`, `src/pages/Home.jsx` |
+| Leadership names, roles, photos                              | `src/pages/About.jsx`                                                          |
+| Real photography to replace the generated stand-ins          | `src/assets/images/` (keep the file names, or edit `src/styles/photos.css`)    |
+| Privacy policy and Terms text                                | `src/pages/Privacy.jsx`, `src/pages/Terms.jsx`                                 |
+| Service and research copy is a draft for the owner to review | `src/pages/*.jsx`                                                              |
 
 ## Contact form
 

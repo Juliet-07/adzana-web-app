@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { prefersReducedMotion } from '../lib/dom'
+import HeroBackdrop from './HeroBackdrop'
 
 /**
  * Dark hero band: photo layer, aurora light, cursor spotlight.
@@ -43,6 +44,7 @@ export default function Hero({ className = '', children, ...rest }) {
         <i />
       </div>
       <div className="spot" aria-hidden="true" />
+      <HeroBackdrop />
       {children}
     </section>
   )

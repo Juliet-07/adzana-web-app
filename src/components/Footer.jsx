@@ -57,7 +57,8 @@ export default function Footer() {
       </div>
       <div className="wrap foot-base">
         <p>
-          &copy; {new Date().getFullYear()} {site.name}. All rights reserved. Information on this site is general and isn't medical advice.
+          &copy; {new Date().getFullYear()} {site.name}. All rights reserved. Adzana builds digital tools, training and research for
+          healthcare systems and does not provide care to individuals. Information on this site is general and isn't medical advice.
         </p>
         <nav aria-label="Legal">
           <Link to="/privacy">Privacy</Link>

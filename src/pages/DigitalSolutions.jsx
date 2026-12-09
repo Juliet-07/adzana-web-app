@@ -14,11 +14,11 @@ export default function DigitalSolutions() {
               <i></i>Digital solutions
             </span>
             <h1 id="digital-h1" className="rise" style={{ '--i': '1' }} tabIndex="-1">
-              Digital tools that strengthen healthcare systems.
+              Digital tools that improve healthcare systems.
             </h1>
             <p className="lead rise" style={{ '--i': '2' }}>
-              We design and build software and data tools with health professionals, so they are simple to use, built to connect and safe by
-              default.
+              We design and build software, data and AI tools that help healthcare systems run better, with the healthcare expertise to get
+              the details right.
             </p>
             <div className="actions rise" style={{ '--i': '3' }}>
               <Link to="/contact" state={{ interest: 'Digital solutions' }} className="btn btn-white">
@@ -137,10 +137,10 @@ export default function DigitalSolutions() {
             </div>
             <div className="float-chip fc-b">
               <span className="tile t-digital">
-                <Icon name="video" className="ico" />
+                <Icon name="spark" className="ico" />
               </span>
               <div>
-                Telehealth visit<small>Starts in 5 min</small>
+                AI insight<small>Stock-out risk flagged</small>
               </div>
             </div>
             <p className="note">Illustrative interface</p>
@@ -152,8 +152,8 @@ export default function DigitalSolutions() {
         <div className="wrap">
           <div className="sec-top">
             <div className="sh">
-              <h2 id="cap-h">What we build.</h2>
-              <p className="lead">Practical tools for health professionals, managers and the systems that support them.</p>
+              <h2 id="cap-h">Digital tools to improve health systems.</h2>
+              <p className="lead">Practical tools for the institutions, managers and professionals who keep healthcare systems running.</p>
             </div>
           </div>
           <div className="feat-grid">
@@ -166,34 +166,34 @@ export default function DigitalSolutions() {
             </article>
             <article className="card">
               <span className="tile t-research">
-                <Icon name="video" className="ico" />
+                <Icon name="chart" className="ico" />
               </span>
-              <h3>Telehealth and remote care</h3>
-              <p>Connect patients and clinicians by video, phone or message, wherever they are.</p>
-            </article>
-            <article className="card">
-              <span className="tile t-coral">
-                <Icon name="message" className="ico" />
-              </span>
-              <h3>Patient engagement</h3>
-              <p>Reminders, education and follow-up that help patients stay on track with their care.</p>
+              <h3>Data, dashboards and reporting</h3>
+              <p>Turn facility and programme data into dashboards that managers and planners can act on.</p>
             </article>
             <article className="card">
               <span className="tile t-training">
-                <Icon name="calendar" className="ico" />
+                <Icon name="spark" className="ico" />
               </span>
-              <h3>Scheduling and operations</h3>
-              <p>Manage appointments, resources and referrals so clinics run smoothly.</p>
+              <h3>AI-powered healthcare solutions</h3>
+              <p>Applied AI that helps systems forecast demand, spot problems early and cut routine paperwork.</p>
             </article>
             <article className="card">
-              <span className="tile t-digital">
-                <Icon name="chart" className="ico" />
+              <span className="tile t-coral">
+                <Icon name="calendar" className="ico" />
               </span>
-              <h3>Data and reporting</h3>
-              <p>Dashboards that turn clinic and programme data into decisions people can act on.</p>
+              <h3>Operations and supply tools</h3>
+              <p>Manage appointments, referrals, stock and resources so facilities run smoothly.</p>
             </article>
             <article className="card">
               <span className="tile t-research">
+                <Icon name="video" className="ico" />
+              </span>
+              <h3>Telehealth platforms</h3>
+              <p>Software that lets health providers deliver care by video, phone or message across distances.</p>
+            </article>
+            <article className="card">
+              <span className="tile t-digital">
                 <Icon name="link" className="ico" />
               </span>
               <h3>Integration</h3>
@@ -203,47 +203,89 @@ export default function DigitalSolutions() {
         </div>
       </section>
 
-      <section className="section white" aria-labelledby="dwc-h">
+      <section className="section white" id="ai" aria-labelledby="ai-h">
         <div className="wrap two">
           <div className="sh">
-            <h2 id="dwc-h">Designed with health professionals, not just for them.</h2>
+            <h2 id="ai-h">AI-powered healthcare solutions.</h2>
             <p className="lead">
-              We work alongside health professionals from the first sketch to launch, so every screen reflects what a working day demands.
+              We apply AI where it helps healthcare systems most: planning, early warning and routine administration. Every AI tool is
+              reviewed by health professionals and built to support professional judgement, never to replace it.
             </p>
           </div>
           <ul className="principles">
             <li>
               <span className="tile t-digital">
-                <Icon name="clock" className="ico" />
+                <Icon name="chart" className="ico" />
               </span>
               <div>
-                <b>Simple on a busy shift</b>
-                <p>Fewer clicks, clear screens and sensible defaults.</p>
+                <b>Forecast demand and supply</b>
+                <p>Anticipate patient volumes and stock needs so facilities are ready.</p>
               </div>
             </li>
             <li>
-              <span className="tile t-research">
-                <Icon name="users" className="ico" />
+              <span className="tile t-coral">
+                <Icon name="alert" className="ico" />
               </span>
               <div>
-                <b>Clear for patients</b>
-                <p>Plain language and accessible design for people of every background.</p>
+                <b>Spot problems early</b>
+                <p>Flag unusual patterns in reports and data before they become crises.</p>
               </div>
             </li>
             <li>
               <span className="tile t-training">
-                <Icon name="shield" className="ico" />
+                <Icon name="file" className="ico" />
               </span>
               <div>
-                <b>Safe by default</b>
-                <p>Privacy and access controls built in from the start.</p>
+                <b>Reduce routine paperwork</b>
+                <p>Automate data entry, summaries and reports so staff have more time for people.</p>
               </div>
             </li>
           </ul>
         </div>
       </section>
 
-      <section className="section tint" aria-labelledby="dproc-h">
+      <section className="section tint" id="expertise" aria-labelledby="dwc-h">
+        <div className="wrap two">
+          <div className="sh">
+            <h2 id="dwc-h">Healthcare expertise in every tool.</h2>
+            <p className="lead">
+              Software only works in a health system if it fits how that system works. Our team combines engineering with deep healthcare
+              knowledge, and we work alongside health professionals from the first sketch to launch.
+            </p>
+          </div>
+          <ul className="principles">
+            <li>
+              <span className="tile t-digital">
+                <Icon name="layers" className="ico" />
+              </span>
+              <div>
+                <b>Understands health workflows</b>
+                <p>Clinical, administrative and reporting processes shape every design decision.</p>
+              </div>
+            </li>
+            <li>
+              <span className="tile t-research">
+                <Icon name="book" className="ico" />
+              </span>
+              <div>
+                <b>Speaks the language of the sector</b>
+                <p>Health data, terminology and standards are part of how we plan and build.</p>
+              </div>
+            </li>
+            <li>
+              <span className="tile t-training">
+                <Icon name="pin" className="ico" />
+              </span>
+              <div>
+                <b>Works where you work</b>
+                <p>Tools designed for real conditions: busy facilities, patchy connectivity and mixed experience with technology.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="section white" aria-labelledby="dproc-h">
         <div className="wrap">
           <div className="sec-top">
             <div className="sh">

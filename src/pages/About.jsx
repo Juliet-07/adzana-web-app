@@ -45,15 +45,15 @@ export default function About() {
             </p>
           </div>
         </div>
-        <div className="wrap">
+        {/* <div className="wrap">
           <div className="photo-panel" role="img" aria-label="A softly lit hospital corridor"></div>
-        </div>
+        </div> */}
       </section>
 
       <section className="section white" aria-labelledby="mv-h">
         <div className="wrap">
           <div className="sec-top">
-            <div className="sh">
+            <div className="w-full text-center">
               <h2 id="mv-h">Where we're headed.</h2>
             </div>
           </div>
@@ -70,22 +70,22 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section tint" aria-labelledby="val-h">
+      <section className="p-10 md:p-20 tint" aria-labelledby="val-h">
         <div className="wrap">
           <div className="sec-top">
-            <div className="sh">
+            <div className="w-full flex flex-col items-center justify-center">
               <h2 id="val-h">What we stand for.</h2>
-              <p className="lead">Four values shape how we work with health professionals, institutions and partners.</p>
+              <p className="lead text-center">Four values shape how we work with health professionals, institutions and partners.</p>
             </div>
           </div>
           <div className="val-grid">
-            <article className="card">
+            {/* <article className="card">
               <span className="tile t-coral">
                 <Icon name="heart" className="ico" />
               </span>
               <h3>Compassion</h3>
               <p>We start with the people a health system serves, and we treat everyone with dignity and respect.</p>
-            </article>
+            </article> */}
             <article className="card">
               <span className="tile t-digital">
                 <Icon name="spark" className="ico" />
@@ -111,7 +111,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section white" aria-labelledby="team-h">
+      <section className="section white hidden" aria-labelledby="team-h">
         <div className="wrap">
           <div className="sec-top">
             <div className="sh">

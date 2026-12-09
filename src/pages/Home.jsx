@@ -10,19 +10,19 @@ import { projects } from '../data/projects'
 
 export default function Home() {
   return (
-    <Page title="Adzana Healthcare | Digital solutions, training and research for healthcare systems">
+    <Page title="Adzana Healthcare | Digital tools for healthcare systems">
       <Hero className="hero-home dark" aria-labelledby="home-h1">
         <div className="wrap hero-grid">
           <div>
             <span className="pill rise" style={{ '--i': '0' }}>
-              <i></i>Digital solutions, training and research
+              <i></i>Digital tools for healthcare systems
             </span>
             <h1 id="home-h1" className="rise" style={{ '--i': '1' }} tabIndex="-1">
               <span className="ln">Tools to run the systems.</span> <span className="ln">Skills to deliver care.</span>
               <span className="ln">Evidence to improve it.</span>
             </h1>
             <p className="lead rise" style={{ '--i': '2' }}>
-              We build the tools, skills and evidence that help healthcare systems deliver better care.
+              We build digital tools for healthcare systems, backed by training and research.
             </p>
             <div className="actions rise" style={{ '--i': '3' }}>
               <button onClick={() => scrollToId('practices')} className="btn btn-white">
@@ -32,6 +32,10 @@ export default function Home() {
                 Talk to our team
               </Link>
             </div>
+            {/* <p className="scope rise" style={{ '--i': '4' }}>
+              <Icon name="building" className="ico" />
+              <span>We work with health ministries, hospitals and partners. We don't provide care to individual patients.</span>
+            </p> */}
           </div>
 
           <div className="stage-wrap">
@@ -332,9 +336,9 @@ export default function Home() {
           <div className="photo-band">
             <div className="mark-ghost" aria-hidden="true"></div>
             <p>
-              <span>Tools to run the system.</span>
-              <span>Skills to deliver care.</span>
-              <span>Evidence to improve it.</span>
+              <span>Designed with health professionals.</span>
+              <span>Built to connect with your systems.</span>
+              <span>Made to be reliable.</span>
             </p>
           </div>
         </div>
